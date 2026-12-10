@@ -4,7 +4,8 @@ A browser-based tool that converts images into ASCII art. Upload an image, pick 
 
 ## Features
 
-- **Multiple render styles** — Classic ASCII, Matrix (katakana rain effect), Braille (dot-matrix), and Emoji
+- **Multiple render styles** — Classic ASCII, Blocks, Braille (dot-matrix), Minimal, Emoji, Matrix (katakana rain effect), and Pixel
+- **Video to 1080p ASCII / Pixel Video** — upload any browser-supported video (MP4, WebM, MOV), preview live in real time, and export as a 1080p (1920×1080 or 1080×1920) video in either ASCII character mode or 1080p Pixel grid mode with optional audio preservation
 - **Color mode** — render output as colored HTML spans matching the source image's pixel colors
 - **Adjustable output** — control output width, contrast, and inversion in real time
 - **Drag & drop / paste support** — drop an image file or paste one from the clipboard

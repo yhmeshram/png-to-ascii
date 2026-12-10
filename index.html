@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <script>
@@ -17,11 +18,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F5F0E8">
-  <meta name="description" content="Convert images into ASCII, Matrix, Braille, or Emoji art entirely in your browser — no upload, no backend.">
+  <meta name="description"
+    content="Convert images into ASCII, Matrix, Braille, or Emoji art entirely in your browser — no upload, no backend.">
   <title>ASCII Art Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet">
   <style>
     /* ========== Palette ==========
       Café Noir:   #4C3D19
@@ -31,33 +35,33 @@
       Bone:        #E5D7C4
     ================================ */
     :root {
-      --cafe:       #4C3D19;
-      --kombu:      #354024;
-      --moss:       #889063;
-      --tan:        #CFBB99;
-      --bone:       #E5D7C4;
+      --cafe: #4C3D19;
+      --kombu: #354024;
+      --moss: #889063;
+      --tan: #CFBB99;
+      --bone: #E5D7C4;
 
-      --bg:         #F5F0E8;
-      --bg-card:    #FFFFFF;
-      --bg-input:   #F0EBE2;
-      --border:     #D8D0C2;
-      --border-light:#E8E2D6;
+      --bg: #F5F0E8;
+      --bg-card: #FFFFFF;
+      --bg-input: #F0EBE2;
+      --border: #D8D0C2;
+      --border-light: #E8E2D6;
 
-      --text:       #354024;
+      --text: #354024;
       --text-secondary: #889063;
       --text-muted: #A89E8C;
 
-      --accent:     #354024;
-      --accent-hover:#4C3D19;
+      --accent: #354024;
+      --accent-hover: #4C3D19;
 
-      --radius:     4px;
-      --radius-sm:  3px;
-      --font:       'Inter', system-ui, -apple-system, sans-serif;
-      --mono:       'JetBrains Mono', 'Consolas', monospace;
+      --radius: 4px;
+      --radius-sm: 3px;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', 'Consolas', monospace;
       --transition: 0.15s ease;
 
       --grid-color: rgba(53, 64, 36, 0.06);
-      --grid-size:  24px;
+      --grid-size: 24px;
 
       --upload-hover-bg: #FAFAF5;
       --theme-transition: 0.35s ease;
@@ -69,24 +73,24 @@
       repaints automatically — no component rules need to change.
     ================================ */
     [data-theme="dark"] {
-      --cafe:       #D9C79E;
-      --kombu:      #9FC97C;
-      --moss:       #8FA870;
-      --tan:        #DCC9A6;
-      --bone:       #E9DDCB;
+      --cafe: #D9C79E;
+      --kombu: #9FC97C;
+      --moss: #8FA870;
+      --tan: #DCC9A6;
+      --bone: #E9DDCB;
 
-      --bg:         #1A1C16;
-      --bg-card:    #23261D;
-      --bg-input:   #1F2219;
-      --border:     #3A3D30;
-      --border-light:#2C2F25;
+      --bg: #1A1C16;
+      --bg-card: #23261D;
+      --bg-input: #1F2219;
+      --border: #3A3D30;
+      --border-light: #2C2F25;
 
-      --text:       #E9DDCB;
+      --text: #E9DDCB;
       --text-secondary: #B7B49B;
       --text-muted: #83816D;
 
-      --accent:     #9FC97C;
-      --accent-hover:#C3DBA3;
+      --accent: #9FC97C;
+      --accent-hover: #C3DBA3;
 
       --grid-color: rgba(233, 221, 203, 0.035);
       --upload-hover-bg: #262A1E;
@@ -95,7 +99,10 @@
     /* Respect reduced-motion preferences: shrink, don't disable, so
        state changes are still perceivable. */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
@@ -104,7 +111,13 @@
     }
 
     /* ========== Reset ========== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: var(--font);
@@ -166,7 +179,9 @@
       transition: color var(--transition);
     }
 
-    .header-link:hover { color: var(--kombu); }
+    .header-link:hover {
+      color: var(--kombu);
+    }
 
     /* ========== Main Layout ========== */
     .app {
@@ -256,7 +271,9 @@
       letter-spacing: 0.03em;
     }
 
-    #fileInput { display: none; }
+    #fileInput {
+      display: none;
+    }
 
     /* Preview Card */
     .preview-card {
@@ -267,7 +284,9 @@
       display: none;
     }
 
-    .preview-card.visible { display: block; }
+    .preview-card.visible {
+      display: block;
+    }
 
     .preview-header {
       padding: 12px 16px;
@@ -299,11 +318,18 @@
       background: var(--bg-input);
     }
 
-    .preview-img-wrap img {
+    .preview-img-wrap img,
+    .preview-img-wrap video {
       max-width: 100%;
       max-height: 200px;
       border-radius: var(--radius-sm);
       object-fit: contain;
+      display: none;
+    }
+
+    .preview-img-wrap img.active,
+    .preview-img-wrap video.active {
+      display: block;
     }
 
     /* ===== Controls ===== */
@@ -330,7 +356,8 @@
       margin: 4px 0;
     }
 
-    .hook-active-indicator, .hook-hover-indicator {
+    .hook-active-indicator,
+    .hook-hover-indicator {
       position: absolute;
       top: 0;
       left: -1px;
@@ -395,7 +422,9 @@
       margin-bottom: 14px;
     }
 
-    .control-row:last-child { margin-bottom: 0; }
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
 
     .control-label {
       font-size: 0.72rem;
@@ -512,7 +541,9 @@
       display: none;
     }
 
-    .stats-card.visible { display: block; }
+    .stats-card.visible {
+      display: block;
+    }
 
     .stats-row {
       display: grid;
@@ -658,10 +689,23 @@
       position: relative;
     }
 
-    .output-body::-webkit-scrollbar { width: 6px; height: 6px; }
-    .output-body::-webkit-scrollbar-track { background: var(--bg-input); }
-    .output-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-    .output-body::-webkit-scrollbar-thumb:hover { background: var(--moss); }
+    .output-body::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .output-body::-webkit-scrollbar-track {
+      background: var(--bg-input);
+    }
+
+    .output-body::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .output-body::-webkit-scrollbar-thumb:hover {
+      background: var(--moss);
+    }
 
     #asciiOutput {
       font-family: var(--mono);
@@ -728,11 +772,18 @@
       align-items: center;
       justify-content: center;
       transition: background-color var(--theme-transition), border-color var(--theme-transition),
-                  color var(--theme-transition), transform 0.2s ease;
+        color var(--theme-transition), transform 0.2s ease;
     }
 
-    .theme-toggle:hover { border-color: var(--moss); color: var(--text); transform: scale(1.08); }
-    .theme-toggle:active { transform: scale(0.92); }
+    .theme-toggle:hover {
+      border-color: var(--moss);
+      color: var(--text);
+      transform: scale(1.08);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.92);
+    }
 
     .theme-toggle svg {
       position: absolute;
@@ -741,10 +792,25 @@
       transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 1, 0.2, 1);
     }
 
-    .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
-    .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
-    [data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
-    [data-theme="dark"] .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+    .icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    .icon-moon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+
+    [data-theme="dark"] .icon-sun {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.5);
+    }
+
+    [data-theme="dark"] .icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
 
     /* Smooth, theme-wide repaint when switching light/dark.
        Scoped to surfaces only, so it never fights the existing
@@ -759,13 +825,20 @@
     .preview-header,
     .preview-img-wrap {
       transition: background-color var(--theme-transition), color var(--theme-transition),
-                  border-color var(--theme-transition);
+        border-color var(--theme-transition);
     }
 
     /* ========== Entrance animation ========== */
     @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .preview-card.visible,
@@ -776,10 +849,12 @@
     #asciiOutput {
       opacity: 0;
       transition: opacity 0.3s ease, background-color var(--theme-transition),
-                  color var(--theme-transition), border-color var(--theme-transition);
+        color var(--theme-transition), border-color var(--theme-transition);
     }
 
-    #asciiOutput.rendered { opacity: 1; }
+    #asciiOutput.rendered {
+      opacity: 1;
+    }
 
     /* ========== Keyboard focus ========== */
     button:focus-visible,
@@ -798,44 +873,244 @@
         gap: 16px;
       }
 
-      .header { padding: 16px 20px; }
+      .header {
+        padding: 16px 20px;
+      }
 
-      .output-panel { min-height: 400px; }
+      .output-panel {
+        min-height: 400px;
+      }
     }
 
     @media (max-width: 480px) {
-      .app { padding: 12px; gap: 12px; }
-      .header { padding: 14px 16px; flex-wrap: wrap; gap: 8px; }
-      .upload-zone { padding: 32px 16px; }
-      .stats-row { grid-template-columns: repeat(2, 1fr); row-gap: 10px; }
-      .output-panel { min-height: 320px; }
-      .output-bar { flex-wrap: wrap; gap: 10px; }
+      .app {
+        padding: 12px;
+        gap: 12px;
+      }
+
+      .header {
+        padding: 14px 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .upload-zone {
+        padding: 32px 16px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 10px;
+      }
+
+      .output-panel {
+        min-height: 320px;
+      }
+
+      .output-bar {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
     }
 
     /* Bump touch targets on coarse-pointer (touch) devices without
        changing the mouse/trackpad-tuned sizing above. */
     @media (pointer: coarse) {
-      .font-btn { width: 32px; height: 32px; }
-      .tool-btn { padding: 8px 14px; }
-      .theme-toggle { width: 36px; height: 36px; }
-      .toggle { width: 40px; height: 22px; }
-      .toggle::before { width: 18px; height: 18px; }
-      .toggle:checked::before { left: 20px; }
+      .font-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .tool-btn {
+        padding: 8px 14px;
+      }
+
+      .theme-toggle {
+        width: 36px;
+        height: 36px;
+      }
+
+      .toggle {
+        width: 40px;
+        height: 22px;
+      }
+
+      .toggle::before {
+        width: 18px;
+        height: 18px;
+      }
+
+      .toggle:checked::before {
+        left: 20px;
+      }
+
       .control-row input[type="range"]::-webkit-slider-thumb,
-      .control-row input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; }
+      .control-row input[type="range"]::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+      }
     }
 
     /* Prevent the wide monospace output from ever forcing the whole
        page to scroll horizontally — the scroll stays contained
        inside .output-body on any viewport. */
-    .right-col, .output-panel { min-width: 0; }
-    html, body { overflow-x: hidden; }
+    .right-col,
+    .output-panel {
+      min-width: 0;
+    }
 
-    /* ========== Utility ========== */
-    .hidden { display: none !important; }
-    #hiddenCanvas { display: none; }
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
+    .tool-btn.primary {
+      background: var(--kombu);
+      border-color: var(--kombu);
+      color: var(--bg-card);
+    }
+
+    .tool-btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--bg-card);
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .tool-btn.danger {
+      border-color: #a84238;
+      color: #a84238;
+    }
+
+    /* Video Export Settings & Progress */
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: none;
+    }
+
+    .video-card.visible {
+      display: block;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .segmented-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-input);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      padding: 6px 8px;
+      border: none;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font);
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--kombu);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .select-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .select-input {
+      background: var(--bg-input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .export-progress-wrap {
+      display: none;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-input);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .export-progress-wrap.visible {
+      display: flex;
+    }
+
+    .export-progress-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .export-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--kombu);
+      transition: width 0.12s linear;
+    }
+
+    .export-progress-text {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      min-width: 110px;
+      text-align: right;
+    }
+
+    #videoOutputCanvas {
+      display: none;
+      max-width: 100%;
+      max-height: 100%;
+      margin: auto;
+      border-radius: var(--radius-sm);
+      background: #000;
+    }
+
+    #videoOutputCanvas.active {
+      display: block;
+    }
+
+    /* Utility */
+    .hidden {
+      display: none !important;
+    }
+
+    #hiddenCanvas {
+      display: none;
+    }
   </style>
 </head>
+
 <body>
 
   <header class="header">
@@ -845,13 +1120,17 @@
     </div>
     <div class="header-right">
       <span class="header-link">client-side · no upload</span>
-      <button id="themeToggle" class="theme-toggle" type="button" title="Toggle dark mode" aria-label="Switch to dark mode" aria-pressed="false">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      <button id="themeToggle" class="theme-toggle" type="button" title="Toggle dark mode"
+        aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
         </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
       </button>
     </div>
@@ -870,16 +1149,16 @@
         <div class="upload-zone" id="uploadZone">
           <div class="upload-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
           </div>
           <div class="upload-text">
-            Drop image here or <span class="browse-link">browse</span>
+            Drop image or video here or <span class="browse-link">browse</span>
           </div>
-          <div class="upload-formats">png · jpg · webp · gif</div>
-          <input type="file" id="fileInput" accept="image/*">
+          <div class="upload-formats">png · jpg · webp · gif · mp4 · webm · mov</div>
+          <input type="file" id="fileInput" accept="image/*,video/*">
         </div>
       </div>
 
@@ -891,13 +1170,14 @@
         </div>
         <div class="preview-img-wrap">
           <img id="previewImage" alt="Preview">
+          <video id="previewVideo" controls playsinline loop muted></video>
         </div>
       </div>
 
       <!-- Style -->
       <div class="controls-card">
         <div class="section-label">Style</div>
-        
+
         <div class="hook-sidebar">
           <div class="hook-rail">
             <div class="hook-active-indicator" id="hookActive"></div>
@@ -910,6 +1190,7 @@
             <button class="hook-item" data-style="minimal">Minimal</button>
             <button class="hook-item" data-style="emoji">Emoji</button>
             <button class="hook-item" data-style="matrix">Matrix</button>
+            <button class="hook-item" data-style="pixel">Pixel</button>
           </div>
         </div>
 
@@ -935,6 +1216,44 @@
           <div class="toggle-item">
             <input type="checkbox" id="colorToggle" class="toggle">
             <label for="colorToggle">Color</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1080p Video Export Settings -->
+      <div class="video-card" id="videoCard">
+        <div class="section-label">1080p Video Export</div>
+        <div class="segmented-group" role="group" aria-label="1080p render mode">
+          <button type="button" class="seg-btn active" id="modeAsciiBtn" data-vmode="ascii">ASCII Chars</button>
+          <button type="button" class="seg-btn" id="modePixelBtn" data-vmode="pixel">1080p Pixel</button>
+        </div>
+        <div class="select-row">
+          <span class="control-label">Resolution</span>
+          <select id="videoResSelect" class="select-input">
+            <option value="auto">Auto 1080p</option>
+            <option value="1920x1080">1920×1080 (16:9)</option>
+            <option value="1080x1920">1080×1920 (9:16)</option>
+          </select>
+        </div>
+        <div class="select-row">
+          <span class="control-label">Frame Rate</span>
+          <select id="videoFpsSelect" class="select-input">
+            <option value="24">24 fps</option>
+            <option value="30" selected>30 fps</option>
+            <option value="60">60 fps</option>
+          </select>
+        </div>
+        <div class="select-row">
+          <span class="control-label">Background</span>
+          <select id="videoBgSelect" class="select-input">
+            <option value="black" selected>Pure Black</option>
+            <option value="theme">Match Theme</option>
+          </select>
+        </div>
+        <div class="toggles-row" style="margin-top: 10px; padding-top: 12px;">
+          <div class="toggle-item">
+            <input type="checkbox" id="audioToggle" class="toggle" checked>
+            <label for="audioToggle">Include Audio</label>
           </div>
         </div>
       </div>
@@ -969,34 +1288,59 @@
         <div class="output-bar">
           <span class="output-title">Output</span>
           <div class="output-tools">
-            <div class="font-controls">
+            <div class="font-controls" id="fontControls">
               <button class="font-btn" id="fontMinus">−</button>
               <span class="font-label" id="fontSizeLabel">5px</span>
               <button class="font-btn" id="fontPlus">+</button>
             </div>
+            <button class="tool-btn hidden" id="playPauseBtn">Play</button>
             <button class="tool-btn" id="copyBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
               Copy
             </button>
             <button class="tool-btn" id="downloadBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
               Download
             </button>
+            <button class="tool-btn primary hidden" id="exportVideoBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              Export 1080p
+            </button>
+            <button class="tool-btn danger hidden" id="cancelExportBtn">Cancel</button>
           </div>
+        </div>
+        <div class="export-progress-wrap" id="exportProgressWrap">
+          <div class="export-progress-bar">
+            <div class="export-progress-fill" id="exportProgressFill"></div>
+          </div>
+          <span class="export-progress-text" id="exportProgressText">0% · 0.0s</span>
         </div>
         <div class="output-body">
           <div class="placeholder" id="placeholder">
             <div class="placeholder-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                <circle cx="8.5" cy="8.5" r="1.5"/>
-                <polyline points="21 15 16 10 5 21"/>
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
               </svg>
             </div>
-            <p>Upload an image to begin</p>
-            <p class="sub">or paste from clipboard (Ctrl+V)</p>
+            <p>Upload an image or video to begin</p>
+            <p class="sub">or paste an image from clipboard (Ctrl+V)</p>
           </div>
           <pre id="asciiOutput"></pre>
+          <canvas id="videoOutputCanvas"></canvas>
         </div>
       </div>
     </div>
@@ -1006,6 +1350,7 @@
   <script>
     // ========== State ==========
     const state = {
+      mediaType: 'image', // 'image' | 'video'
       imageData: null,
       imageWidth: 0,
       imageHeight: 0,
@@ -1016,6 +1361,17 @@
       color: false,
       fontSize: 5,
       currentAscii: '',
+      videoUrl: null,
+      videoMode: 'ascii', // 'ascii' | 'pixel'
+      videoRes: 'auto',
+      videoFps: 30,
+      videoBg: 'black',
+      includeAudio: true,
+      rafId: null,
+      isExporting: false,
+      exportCancelled: false,
+      mediaRecorder: null,
+      audioPipeline: null,
     };
 
     // ========== DOM ==========
@@ -1024,18 +1380,42 @@
     const fileInput = $('#fileInput');
     const previewCard = $('#previewCard');
     const previewImage = $('#previewImage');
+    const previewVideo = $('#previewVideo');
     const imageInfo = $('#imageInfo');
     const statsCard = $('#statsCard');
     const asciiOutput = $('#asciiOutput');
+    const videoOutputCanvas = $('#videoOutputCanvas');
+    const videoOutputCtx = videoOutputCanvas.getContext('2d', { alpha: false });
     const placeholder = $('#placeholder');
     const canvas = $('#hiddenCanvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const sampleCanvas = document.createElement('canvas');
+    const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+    const exportCanvas = document.createElement('canvas');
+    const exportCtx = exportCanvas.getContext('2d', { alpha: false });
+
+    const videoCard = $('#videoCard');
+    const fontControls = $('#fontControls');
+    const downloadBtn = $('#downloadBtn');
+    const playPauseBtn = $('#playPauseBtn');
+    const exportVideoBtn = $('#exportVideoBtn');
+    const cancelExportBtn = $('#cancelExportBtn');
+    const exportProgressWrap = $('#exportProgressWrap');
+    const exportProgressFill = $('#exportProgressFill');
+    const exportProgressText = $('#exportProgressText');
+    const modeAsciiBtn = $('#modeAsciiBtn');
+    const modePixelBtn = $('#modePixelBtn');
+    const videoResSelect = $('#videoResSelect');
+    const videoFpsSelect = $('#videoFpsSelect');
+    const videoBgSelect = $('#videoBgSelect');
+    const audioToggle = $('#audioToggle');
 
     // ========== Character Maps ==========
     const CHAR_MAPS = {
-      classic:  ' .:-=+*#%@'.split(''),
-      blocks:   ' ░▒▓█'.split(''),
-      minimal:  ' .#'.split(''),
+      classic: ' .:-=+*#%@'.split(''),
+      blocks: ' ░▒▓█'.split(''),
+      minimal: ' .#'.split(''),
+      pixel: ['█'],
     };
 
     // Matrix: half-width katakana + digits — pick by brightness
@@ -1043,14 +1423,60 @@
 
     const EMOJI_BRIGHTNESS = ['⬛', '🟫', '🟥', '🟧', '🟨', '🟩', '🟦', '🟪', '⬜'];
 
-    // ========== Image Loading ==========
+    // ========== Media Loading ==========
+    function stopVideoLoop() {
+      if (state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+    }
+
+    function formatDuration(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function setMediaMode(type) {
+      state.mediaType = type;
+      const isVideo = type === 'video';
+      previewImage.classList.toggle('active', !isVideo);
+      previewVideo.classList.toggle('active', isVideo);
+      asciiOutput.classList.toggle('hidden', isVideo);
+      videoOutputCanvas.classList.toggle('active', isVideo);
+      videoCard.classList.toggle('visible', isVideo);
+      fontControls.classList.toggle('hidden', isVideo);
+      downloadBtn.classList.toggle('hidden', isVideo);
+      playPauseBtn.classList.toggle('hidden', !isVideo);
+      exportVideoBtn.classList.toggle('hidden', !isVideo);
+    }
+
+    function loadMedia(file) {
+      if (!file) return;
+      if (state.isExporting) cancelVideoExport();
+      if (file.type.startsWith('video/')) {
+        loadVideo(file);
+      } else if (file.type.startsWith('image/')) {
+        loadImage(file);
+      }
+    }
+
     function loadImage(file) {
       if (!file || !file.type.startsWith('image/')) return;
+      stopVideoLoop();
+      previewVideo.pause();
+      if (state.videoUrl) {
+        URL.revokeObjectURL(state.videoUrl);
+        state.videoUrl = null;
+        previewVideo.removeAttribute('src');
+      }
 
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
+          setMediaMode('image');
           previewImage.src = e.target.result;
           previewCard.classList.add('visible');
           imageInfo.textContent = `${img.naturalWidth}×${img.naturalHeight}`;
@@ -1068,6 +1494,37 @@
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    function loadVideo(file) {
+      stopVideoLoop();
+      if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
+      const url = URL.createObjectURL(file);
+      state.videoUrl = url;
+
+      setMediaMode('video');
+      placeholder.style.display = 'none';
+      previewCard.classList.add('visible');
+      statsCard.classList.add('visible');
+
+      previewVideo.loop = true;
+      previewVideo.muted = true;
+      previewVideo.src = url;
+      previewVideo.load();
+
+      previewVideo.onloadeddata = () => {
+        const vw = previewVideo.videoWidth || 1920;
+        const vh = previewVideo.videoHeight || 1080;
+        imageInfo.textContent = `${vw}×${vh} · ${formatDuration(previewVideo.duration)}`;
+        updateVideoPreviewSize();
+        renderCurrentVideoFrame();
+        previewVideo.play().then(() => {
+          playPauseBtn.textContent = 'Pause';
+          startVideoLoop();
+        }).catch(() => {
+          playPauseBtn.textContent = 'Play';
+        });
+      };
     }
 
     // ========== Pixel Helpers ==========
@@ -1095,8 +1552,8 @@
       const outH = Math.round(outputWidth * ratio * 0.5);
 
       if (style === 'braille') return convertBraille(srcData, srcW, srcH, outputWidth, outH, contrast, invert);
-      if (style === 'emoji')   return convertEmoji(srcData, srcW, srcH, outputWidth, outH, contrast, invert);
-      if (style === 'matrix')  return convertMatrix(srcData, srcW, srcH, outputWidth, outH, contrast, invert);
+      if (style === 'emoji') return convertEmoji(srcData, srcW, srcH, outputWidth, outH, contrast, invert);
+      if (style === 'matrix') return convertMatrix(srcData, srcW, srcH, outputWidth, outH, contrast, invert);
 
       const charMap = CHAR_MAPS[style] || CHAR_MAPS.classic;
       const lines = [];
@@ -1191,7 +1648,7 @@
 
       const lines = [];
       const bits = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80];
-      const dots = [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[0,3],[1,3]];
+      const dots = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [0, 3], [1, 3]];
 
       for (let cr = 0; cr < outRows; cr++) {
         let line = '';
@@ -1295,8 +1752,366 @@
       return parts.join('');
     }
 
+    // ========== Video Canvas Renderer ==========
+    function get1080pDimensions() {
+      const vw = previewVideo.videoWidth || 1920;
+      const vh = previewVideo.videoHeight || 1080;
+      if (state.videoRes === '1920x1080') return [1920, 1080];
+      if (state.videoRes === '1080x1920') return [1080, 1920];
+      return vw >= vh ? [1920, 1080] : [1080, 1920];
+    }
+
+    function updateVideoPreviewSize() {
+      const [expW, expH] = get1080pDimensions();
+      // Preview at 960x540 (or 540x960) for crisp, fast live playback
+      videoOutputCanvas.width = Math.round(expW / 2);
+      videoOutputCanvas.height = Math.round(expH / 2);
+    }
+
+    function getVideoThemeColors() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (state.videoBg === 'black') {
+        return {
+          bg: '#000000',
+          fg: state.style === 'matrix' ? '#39E75F' : '#E9DDCB',
+        };
+      }
+      return {
+        bg: isDark ? '#1A1C16' : '#F5F0E8',
+        fg: isDark ? '#9FC97C' : '#354024',
+      };
+    }
+
+    function renderVideoFrameToCanvas(targetCtx, targetW, targetH, updateStats) {
+      if (previewVideo.readyState < 2) return;
+      const srcW = previewVideo.videoWidth || 1920;
+      const srcH = previewVideo.videoHeight || 1080;
+      const cols = state.outputWidth;
+      const isPixelMode = state.videoMode === 'pixel' || state.style === 'pixel';
+      const rows = isPixelMode
+        ? Math.max(1, Math.round(cols * (srcH / srcW)))
+        : Math.max(1, Math.round(cols * (srcH / srcW) * 0.55));
+
+      const scale = Math.min(targetW / srcW, targetH / srcH);
+      const drawW = Math.round(srcW * scale);
+      const drawH = Math.round(srcH * scale);
+      const offsetX = Math.floor((targetW - drawW) / 2);
+      const offsetY = Math.floor((targetH - drawH) / 2);
+      const cellW = drawW / cols;
+      const cellH = drawH / rows;
+
+      const { bg, fg } = getVideoThemeColors();
+      targetCtx.fillStyle = bg;
+      targetCtx.fillRect(0, 0, targetW, targetH);
+
+      const isBraille = !isPixelMode && state.style === 'braille';
+      const sampleW = isBraille ? cols * 2 : cols;
+      const sampleH = isBraille ? rows * 4 : rows;
+
+      if (sampleCanvas.width !== sampleW || sampleCanvas.height !== sampleH) {
+        sampleCanvas.width = sampleW;
+        sampleCanvas.height = sampleH;
+      }
+      sampleCtx.drawImage(previewVideo, 0, 0, sampleW, sampleH);
+      const data = sampleCtx.getImageData(0, 0, sampleW, sampleH).data;
+
+      if (isPixelMode) {
+        const ceilW = Math.ceil(cellW);
+        const ceilH = Math.ceil(cellH);
+        for (let y = 0; y < rows; y++) {
+          const py = offsetY + Math.floor(y * cellH);
+          for (let x = 0; x < cols; x++) {
+            const idx = (y * cols + x) * 4;
+            let r = data[idx], g = data[idx + 1], b = data[idx + 2];
+            if (state.contrast !== 1.0) {
+              r = Math.max(0, Math.min(255, Math.round(((r / 255 - 0.5) * state.contrast + 0.5) * 255)));
+              g = Math.max(0, Math.min(255, Math.round(((g / 255 - 0.5) * state.contrast + 0.5) * 255)));
+              b = Math.max(0, Math.min(255, Math.round(((b / 255 - 0.5) * state.contrast + 0.5) * 255)));
+            }
+            if (state.invert) { r = 255 - r; g = 255 - g; b = 255 - b; }
+            if (state.color) {
+              targetCtx.fillStyle = `rgb(${r},${g},${b})`;
+            } else {
+              const lum = Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b);
+              targetCtx.fillStyle = `rgb(${lum},${lum},${lum})`;
+            }
+            targetCtx.fillRect(offsetX + Math.floor(x * cellW), py, ceilW, ceilH);
+          }
+        }
+      } else {
+        const fontPx = Math.max(4, Math.floor(cellH * 0.96));
+        targetCtx.font = `${fontPx}px 'JetBrains Mono', Consolas, monospace`;
+        targetCtx.textBaseline = 'top';
+        targetCtx.textAlign = 'left';
+        targetCtx.fillStyle = fg;
+
+        if (isBraille) {
+          const bits = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80];
+          const dots = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [0, 3], [1, 3]];
+          for (let cr = 0; cr < rows; cr++) {
+            const py = offsetY + cr * cellH;
+            for (let cc = 0; cc < cols; cc++) {
+              let code = 0x2800;
+              const bx = cc * 2, by = cr * 4;
+              for (let i = 0; i < 8; i++) {
+                const idx = ((by + dots[i][1]) * sampleW + (bx + dots[i][0])) * 4;
+                let b = pixelBrightness(data, idx, state.contrast);
+                if (state.invert) b = 1 - b;
+                if (b < 0.5) code |= bits[i];
+              }
+              if (code !== 0x2800) {
+                if (state.color) {
+                  const cIdx = (by * sampleW + bx) * 4;
+                  targetCtx.fillStyle = `rgb(${data[cIdx]},${data[cIdx + 1]},${data[cIdx + 2]})`;
+                }
+                targetCtx.fillText(String.fromCharCode(code), offsetX + cc * cellW, py);
+              }
+            }
+          }
+        } else {
+          const charMap = CHAR_MAPS[state.style] || CHAR_MAPS.classic;
+          let seed = 42;
+          function pseudoRandom() {
+            seed = (seed * 1664525 + 1013904223) & 0x7fffffff;
+            return seed / 0x7fffffff;
+          }
+
+          for (let y = 0; y < rows; y++) {
+            const py = offsetY + y * cellH;
+            for (let x = 0; x < cols; x++) {
+              const idx = (y * cols + x) * 4;
+              let br = pixelBrightness(data, idx, state.contrast);
+              if (state.invert) br = 1 - br;
+
+              let ch;
+              if (state.style === 'emoji') {
+                ch = EMOJI_BRIGHTNESS[Math.floor(br * (EMOJI_BRIGHTNESS.length - 1))];
+              } else if (state.style === 'matrix') {
+                const rnd = pseudoRandom();
+                if (br > 0.92) ch = ' ';
+                else if (br > 0.75) ch = rnd < 0.3 ? MATRIX_CHARS[Math.floor(rnd * MATRIX_CHARS.length) % MATRIX_CHARS.length] : ' ';
+                else if (br > 0.5) ch = rnd < 0.6 ? MATRIX_CHARS[Math.floor(pseudoRandom() * MATRIX_CHARS.length)] : ' ';
+                else ch = MATRIX_CHARS[Math.floor(pseudoRandom() * MATRIX_CHARS.length)];
+              } else {
+                ch = charMap[Math.floor(br * (charMap.length - 1))];
+              }
+
+              if (ch && ch !== ' ') {
+                if (state.color && state.style !== 'emoji') {
+                  targetCtx.fillStyle = `rgb(${data[idx]},${data[idx + 1]},${data[idx + 2]})`;
+                }
+                targetCtx.fillText(ch, offsetX + x * cellW, py);
+              }
+            }
+          }
+        }
+      }
+
+      if (updateStats) {
+        $('#statChars').textContent = (cols * rows).toLocaleString();
+        $('#statLines').textContent = rows;
+        $('#statWidth').textContent = cols;
+        $('#statStyle').textContent = isPixelMode ? 'Pixel' : (state.style.charAt(0).toUpperCase() + state.style.slice(1));
+      }
+    }
+
+    function renderCurrentVideoFrame() {
+      if (state.mediaType !== 'video') return;
+      renderVideoFrameToCanvas(videoOutputCtx, videoOutputCanvas.width, videoOutputCanvas.height, true);
+    }
+
+    function startVideoLoop() {
+      stopVideoLoop();
+      function tick() {
+        if (state.mediaType !== 'video' || state.isExporting) return;
+        if (!previewVideo.paused && !previewVideo.ended) {
+          renderCurrentVideoFrame();
+        }
+        state.rafId = requestAnimationFrame(tick);
+      }
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    function captureCurrentVideoFrameAsAscii() {
+      if (state.mediaType !== 'video' || previewVideo.readyState < 2) return '';
+      const vw = previewVideo.videoWidth || 1920;
+      const vh = previewVideo.videoHeight || 1080;
+      canvas.width = vw;
+      canvas.height = vh;
+      ctx.drawImage(previewVideo, 0, 0, vw, vh);
+      state.imageData = ctx.getImageData(0, 0, vw, vh);
+      return convertToAscii();
+    }
+
+    // ========== 1080p Video Export ==========
+    function getBestVideoMimeType() {
+      const candidates = [
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp9',
+        'video/webm;codecs=vp8,opus',
+        'video/webm;codecs=vp8',
+        'video/webm',
+        'video/mp4',
+      ];
+      return candidates.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+    }
+
+    function getAudioTracksForExport() {
+      if (!state.includeAudio) return [];
+      try {
+        if (!state.audioPipeline) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return [];
+          const audioCtx = new AudioCtx();
+          const source = audioCtx.createMediaElementSource(previewVideo);
+          const dest = audioCtx.createMediaStreamDestination();
+          const speakerGain = audioCtx.createGain();
+          speakerGain.gain.value = 0; // keep silent during export
+          source.connect(dest);
+          source.connect(speakerGain);
+          speakerGain.connect(audioCtx.destination);
+          state.audioPipeline = { audioCtx, dest, speakerGain };
+        }
+        if (state.audioPipeline.audioCtx.state === 'suspended') {
+          state.audioPipeline.audioCtx.resume();
+        }
+        return state.audioPipeline.dest.stream.getAudioTracks();
+      } catch {
+        // Fallback to captureStream if available
+        try {
+          const vStream = previewVideo.captureStream ? previewVideo.captureStream() : null;
+          return vStream ? vStream.getAudioTracks() : [];
+        } catch {
+          return [];
+        }
+      }
+    }
+
+    function setExportUiState(exporting) {
+      state.isExporting = exporting;
+      exportVideoBtn.classList.toggle('hidden', exporting);
+      cancelExportBtn.classList.toggle('hidden', !exporting);
+      exportProgressWrap.classList.toggle('visible', exporting);
+      playPauseBtn.disabled = exporting;
+      if (!exporting) {
+        exportProgressFill.style.width = '0%';
+        exportProgressText.textContent = '0% · 0.0s';
+      }
+    }
+
+    async function startVideoExport() {
+      if (state.mediaType !== 'video' || state.isExporting || previewVideo.readyState < 2) return;
+      if (!window.MediaRecorder || typeof exportCanvas.captureStream !== 'function') {
+        alert('Your browser does not support MediaRecorder canvas export.');
+        return;
+      }
+
+      stopVideoLoop();
+      previewVideo.pause();
+      state.exportCancelled = false;
+      setExportUiState(true);
+
+      const [expW, expH] = get1080pDimensions();
+      exportCanvas.width = expW;
+      exportCanvas.height = expH;
+
+      const fps = state.videoFps;
+      const stream = exportCanvas.captureStream(fps);
+      const audioTracks = getAudioTracksForExport();
+      if (audioTracks.length > 0) {
+        previewVideo.muted = false;
+        audioTracks.forEach((t) => stream.addTrack(t));
+      }
+
+      const mimeType = getBestVideoMimeType();
+      const recorderOpts = mimeType
+        ? { mimeType, videoBitsPerSecond: 10_000_000 }
+        : { videoBitsPerSecond: 10_000_000 };
+
+      const chunks = [];
+      const recorder = new MediaRecorder(stream, recorderOpts);
+      state.mediaRecorder = recorder;
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      const finishPromise = new Promise((resolve) => {
+        recorder.onstop = () => {
+          if (!state.exportCancelled && chunks.length > 0) {
+            const type = mimeType || 'video/webm';
+            const ext = type.includes('mp4') ? 'mp4' : 'webm';
+            const modeTag = (state.videoMode === 'pixel' || state.style === 'pixel') ? 'pixel' : state.style;
+            const blob = new Blob(chunks, { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ascii-${modeTag}-${expW}x${expH}-${Date.now()}.${ext}`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }
+          resolve();
+        };
+      });
+
+      const wasLoop = previewVideo.loop;
+      previewVideo.loop = false;
+      previewVideo.currentTime = 0;
+      await new Promise((r) => {
+        previewVideo.addEventListener('seeked', r, { once: true });
+      });
+
+      if (state.exportCancelled) {
+        previewVideo.loop = wasLoop;
+        setExportUiState(false);
+        return;
+      }
+
+      recorder.start(250);
+      await previewVideo.play();
+      playPauseBtn.textContent = 'Pause';
+
+      const duration = previewVideo.duration || 1;
+      function exportTick() {
+        if (state.exportCancelled || previewVideo.ended) {
+          if (recorder.state !== 'inactive') recorder.stop();
+          return;
+        }
+        renderVideoFrameToCanvas(exportCtx, expW, expH, false);
+        renderVideoFrameToCanvas(videoOutputCtx, videoOutputCanvas.width, videoOutputCanvas.height, true);
+        const pct = Math.min(100, Math.round((previewVideo.currentTime / duration) * 100));
+        exportProgressFill.style.width = `${pct}%`;
+        exportProgressText.textContent = `${pct}% · ${previewVideo.currentTime.toFixed(1)}s`;
+        requestAnimationFrame(exportTick);
+      }
+      requestAnimationFrame(exportTick);
+
+      await finishPromise;
+      previewVideo.loop = wasLoop;
+      previewVideo.muted = true;
+      setExportUiState(false);
+      if (!state.exportCancelled) {
+        previewVideo.currentTime = 0;
+        previewVideo.play().catch(() => { });
+        startVideoLoop();
+      }
+    }
+
+    function cancelVideoExport() {
+      if (!state.isExporting) return;
+      state.exportCancelled = true;
+      previewVideo.pause();
+      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+        state.mediaRecorder.stop();
+      }
+    }
+
     // ========== Render ==========
     function convertAndRender() {
+      if (state.mediaType === 'video') {
+        renderCurrentVideoFrame();
+        return;
+      }
       if (!state.imageData) return;
       placeholder.style.display = 'none';
       asciiOutput.classList.add('rendered');
@@ -1331,7 +2146,7 @@
 
     // Upload
     uploadZone.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', (e) => { if (e.target.files[0]) loadImage(e.target.files[0]); });
+    fileInput.addEventListener('change', (e) => { if (e.target.files[0]) loadMedia(e.target.files[0]); });
 
     // Drag & Drop
     uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
@@ -1339,7 +2154,7 @@
     uploadZone.addEventListener('drop', (e) => {
       e.preventDefault();
       uploadZone.classList.remove('drag-over');
-      if (e.dataTransfer.files[0]) loadImage(e.dataTransfer.files[0]);
+      if (e.dataTransfer.files[0]) loadMedia(e.dataTransfer.files[0]);
     });
     document.body.addEventListener('dragover', (e) => e.preventDefault());
     document.body.addEventListener('drop', (e) => e.preventDefault());
@@ -1369,13 +2184,22 @@
       item.addEventListener('mouseenter', () => {
         updateHookIndicator(item, hookHover);
       });
-      
+
       item.addEventListener('click', () => {
         hookItems.forEach(b => b.classList.remove('active'));
         item.classList.add('active');
         updateHookIndicator(item, hookActive);
-        
+
         state.style = item.dataset.style;
+        if (state.style === 'pixel') {
+          state.videoMode = 'pixel';
+          modeAsciiBtn.classList.remove('active');
+          modePixelBtn.classList.add('active');
+        } else if (state.videoMode === 'pixel') {
+          state.videoMode = 'ascii';
+          modeAsciiBtn.classList.add('active');
+          modePixelBtn.classList.remove('active');
+        }
         debouncedConvert();
       });
     });
@@ -1415,12 +2239,13 @@
     // Copy
     const copyBtn = $('#copyBtn');
     copyBtn.addEventListener('click', async () => {
-      if (!state.currentAscii) return;
+      const text = state.mediaType === 'video' ? captureCurrentVideoFrameAsAscii() : state.currentAscii;
+      if (!text) return;
       try {
-        await navigator.clipboard.writeText(state.currentAscii);
+        await navigator.clipboard.writeText(text);
       } catch {
         const ta = document.createElement('textarea');
-        ta.value = state.currentAscii;
+        ta.value = text;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
@@ -1431,6 +2256,64 @@
       copyBtn.classList.add('copied');
       setTimeout(() => { copyBtn.innerHTML = original; copyBtn.classList.remove('copied'); }, 2000);
     });
+
+    // Video Controls & 1080p Export Events
+    playPauseBtn.addEventListener('click', () => {
+      if (state.mediaType !== 'video') return;
+      if (previewVideo.paused) {
+        previewVideo.play().then(() => {
+          playPauseBtn.textContent = 'Pause';
+          startVideoLoop();
+        }).catch(() => { });
+      } else {
+        previewVideo.pause();
+        playPauseBtn.textContent = 'Play';
+      }
+    });
+
+    previewVideo.addEventListener('play', () => {
+      playPauseBtn.textContent = 'Pause';
+      if (!state.isExporting) startVideoLoop();
+    });
+    previewVideo.addEventListener('pause', () => {
+      playPauseBtn.textContent = 'Play';
+      renderCurrentVideoFrame();
+    });
+    previewVideo.addEventListener('seeked', () => {
+      if (!state.isExporting) renderCurrentVideoFrame();
+    });
+
+    function setVideoMode(mode) {
+      state.videoMode = mode;
+      modeAsciiBtn.classList.toggle('active', mode === 'ascii');
+      modePixelBtn.classList.toggle('active', mode === 'pixel');
+      if (mode === 'ascii' && state.style === 'pixel') {
+        const classicBtn = document.querySelector('.hook-item[data-style="classic"]');
+        if (classicBtn) { classicBtn.click(); return; }
+      }
+      renderCurrentVideoFrame();
+    }
+    modeAsciiBtn.addEventListener('click', () => setVideoMode('ascii'));
+    modePixelBtn.addEventListener('click', () => setVideoMode('pixel'));
+
+    videoResSelect.addEventListener('change', (e) => {
+      state.videoRes = e.target.value;
+      updateVideoPreviewSize();
+      renderCurrentVideoFrame();
+    });
+    videoFpsSelect.addEventListener('change', (e) => {
+      state.videoFps = parseInt(e.target.value, 10) || 30;
+    });
+    videoBgSelect.addEventListener('change', (e) => {
+      state.videoBg = e.target.value;
+      renderCurrentVideoFrame();
+    });
+    audioToggle.addEventListener('change', (e) => {
+      state.includeAudio = e.target.checked;
+    });
+
+    exportVideoBtn.addEventListener('click', startVideoExport);
+    cancelExportBtn.addEventListener('click', cancelVideoExport);
 
     // Download
     $('#downloadBtn').addEventListener('click', () => {
@@ -1449,10 +2332,10 @@
       const items = e.clipboardData?.items;
       if (!items) return;
       for (const item of items) {
-        if (item.type.startsWith('image/')) {
+        if (item.type.startsWith('image/') || item.type.startsWith('video/')) {
           e.preventDefault();
           const file = item.getAsFile();
-          if (file) loadImage(file);
+          if (file) loadMedia(file);
           break;
         }
       }
@@ -1487,6 +2370,7 @@
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         applyTheme(next);
         safeSet(THEME_KEY, next);
+        if (state.mediaType === 'video') renderCurrentVideoFrame();
       });
 
       if (window.matchMedia) {
@@ -1497,4 +2381,5 @@
     })();
   </script>
 </body>
+
 </html>
