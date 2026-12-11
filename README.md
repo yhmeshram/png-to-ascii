@@ -1,6 +1,6 @@
 # ASCII Art Studio
 
-A browser-based tool that converts images into ASCII art. Upload an image, pick a style, and get text art you can copy or download — all client-side, no backend or dependencies required.
+A browser-based tool that converts images into ASCII art. Upload an image or video, pick a style, and get text art you can copy or download — all client-side, no backend or dependencies required.
 
 ## Features
 
